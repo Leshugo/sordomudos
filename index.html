@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inclusión y Servicio Social</title>
+  <link rel="stylesheet" href="CSS/styless.css">
+  <script src="https://kit.fontawesome.com/895b765bda.js" crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+
+<!-- ================= MENÚ ================= -->
+<div class="menu">
+
+  <!-- BOTÓN HAMBURGUESA -->
+  <div class="hamburguesa" onclick="toggleMenu()">☰</div>
+
+<div class="links">
+  <!-- cada link lleva a una sección -->
+   <a onclick="irASeccion('inicio')">Bienvenida</a>
+  <a onclick="irASeccion('servicio')">Servicio</a>
+  <a onclick="irASeccion('ayuda')">Ayuda vs Inclusión</a>
+  <a onclick="irASeccion('impacto')">Impacto</a>
+  <a onclick="irASeccion('aprendes')">Aprendizaje</a>
+  <a onclick="irASeccion('casos')">Casos Reales</a>
+  <a onclick="irASeccion('material')">Material</a>
+  <a onclick="irASeccion('reflexion')">Reflexión</a>
+</div>
+</div>
+<!-- BIENVENIDA -->
+<section id="inicio" class="bienvenida">
+  <div class="contenido-bienvenida">
+    <h1>¿Incluyes o solo ayudas?</h1>
+    <p>Descubre cómo pequeñas acciones pueden generar un impacto real.</p>
+     <div class="scroll-indicador">↓ Sigue bajando ↓</div>
+     <!-- ==== <button onclick="irASeccion('servicio')">Explorar</button> =======--->
+  </div>
+</section>
+
+<!-- SERVICIO -->
+<section id="servicio" class="servicio oculto">
+  <h2>Servicio Social</h2>
+
+  <p class="indicacion">Haz clic para descubrir más</p>
+
+  <div class="contenedor-tarjetas">
+
+    <div class="tarjeta" onclick="abrirModal('modal1')">
+      <img src="PNG\alumno.png">
+      <h3>¿Qué es?</h3>
+      <p>Conecta a los estudiantes con la sociedad.</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrirModal('modal2')">
+      <img src="PNG\important.png">
+      <h3>Importancia</h3>
+      <p>Permite conocer realidades sociales.</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrirModal('modal3')">
+      <img src="PNG\impacto.png">
+      <h3>Impacto</h3>
+      <p>Genera cambios en la comunidad y en ti.</p>
+    </div>
+     
+  </div>
+  <div class="scroll-indicador">↓ Sigue bajando ↓</div>
+</section>
+
+<!-- MODALES -->
+<div id="modal1" class="modal">
+  <div class="contenido-modal">
+    <span class="cerrar" onclick="cerrarModal('modal1')">&times;</span>
+    <h2>¿Qué es el servicio social?</h2>
+    <p>El Servicio Social constituye una práctica de carácter académico 
+      que favorece la inserción del alumno o del egresado en su campo 
+      laboral y contribuye a su formación integral mediante la 
+      aplicación, verificación y evaluación de los conocimientos 
+      adquiridos a problemas concretos; asimismo, promueve el desarrollo 
+      de una actitud reflexiva, critica y constructiva.</p>
+      <ul>
+        <li>Escuelas</li>
+        <li>Hospitales</li>
+        <li>Instituciones Públicas</li>
+      </ul>
+      <img src="IMG\Servicio_social.jpg" class="imagen1">
+  </div>
+</div>
+
+<div id="modal2" class="modal">
+  <div class="contenido-modal">
+    <span class="cerrar" onclick="cerrarModal('modal2')">&times;</span>
+    <h2>Importancia</h2>
+    <p>A través del servicio social, los estudiantes pueden conocer 
+      distintos contextos sociales, comprender problemáticas reales 
+      y reflexionar sobre cómo sus acciones pueden contribuir a generar 
+      cambios positivos en la comunidad.</p>
+      <ol class="lista">
+          <li>
+            <strong>Formación humana</strong>
+              <p>No sólo se desarrollan habilidades profesionales, sino
+              también valores cómo:</p>
+               <ul>
+                <li>Empatía</li>
+                <li>Respeto</li>
+                <li>Inclusión</li>
+               </ul>
+          </li> 
+          <li>
+            <strong>Desarrollo de habilidades</strong>
+              <p>Ayuda a mejorar:</p>
+                <ul>
+                  <li>Comunicación.</li>
+                  <li>Trabajo en equipo.</li>
+                  <li>Resolución de problemas.</li>
+                </ul>
+          </li>
+        </ol> 
+        <img src="IMG\Importancia.jpg" class="imagen2">
+  </div>
+</div>
+
+<div id="modal3" class="modal">
+  <div class="contenido-modal">
+    <span class="cerrar" onclick="cerrarModal('modal3')">&times;</span>
+      <h2>Impacto</h2>
+        <p>Más que cumplir horas, el servicio social puede convertirse en 
+         una experiencia que fomente la empatía, la conciencia social y 
+          el compromiso con una sociedad más inclusiva. Cuando el servicio social se enfoca en la inclusión de 
+          personas sordomudas, genera cambios muy significativos:</p>
+          <ol>
+            <li>
+               <strong>Rompe barreras de comunicación</strong>
+               <ul>
+                <li>Se promueve el uso de lenguaje de señas.</li>
+                <li>Se crean materiales accesibles (visuales, gráficos).</li>
+                <li>Se fomenta la comunicación inclusiva.</li>
+               </ul>
+            </li>
+            <li>
+              <strong>Las personas que realizan servicio social:</strong>
+              <ul>
+                <li>Entienden mejor la realidad de la discapacidad.</li>
+                <li>Dejan de ver la diferencia como limitación.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Mejora el acceso a la educación</strong>
+              <ul>
+                <li>Apoyo en guarderías o escuelas inclusivas.</li>
+                <li>Adaptación de contenidos.</li>
+                <li>Acompañamiento personalizado.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Construye comunidades inclusivas</strong>
+              <ul>
+                <li>Espacios donde sordos y oyentes convivan.</li>
+                <li>Integración social real.</li>
+                <li>Reducción de la discriminación.</li>
+              </ul>
+            </li>
+          </ol>
+          <img src="IMG\Impacto.jpg" class="imagen3">
+  </div>
+</div>
+
+<!-- AYUDA / INCLUSIÓN -->
+<section id="ayuda" class="ayuda oculto">
+
+  <h2>¿Ayuda o inclusión?</h2>  
+  <p class="subtitulo">Muchas veces creemos que ayudar es suficiente, 
+    pero la inclusión va más allá.
+    Ayudar puede ser una acción momentánea, mientras que incluir 
+    implica generar condiciones para que todas las personas puedan 
+    participar en igualdad de oportunidades dentro de la sociedad.
+    Cuando hablamos de inclusión, hablamos de eliminar barreras que 
+    dificultan la participación de ciertos grupos, como la comunidad 
+    sorda, y promover espacios donde todas las personas puedan 
+    comunicarse, aprender y desarrollarse plenamente.</p>
+
+  <div class="contenedor-flip">
+
+    <div class="tarjeta-flip">
+      <div class="tarjeta-inner">
+        <div class="tarjeta-front">
+          <h3>Ayuda</h3>
+          <p>Acción momentánea</p>
+        </div>
+        <div class="tarjeta-back">
+          <p>La ayuda es un apoyo que se brinda a una persona cuando 
+            lo necesita, pero sin sustituir completamente su capacidad.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta-flip">
+      <div class="tarjeta-inner">
+        <div class="tarjeta-front">
+          <h3>Inclusión</h3>
+          <p>Cambio real</p>
+        </div>
+        <div class="tarjeta-back">
+          <p>La inclusión es un enfoque social donde todas las personas 
+            tienen las mismas oportunidades de participar, sin importar 
+            sus capacidades.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta-flip">
+      <div class="tarjeta-inner">
+        <div class="tarjeta-front">
+          <h3>Dependencia</h3>
+          <p>Ayuda constante</p>
+        </div>
+        <div class="tarjeta-back">
+          <p>La dependencia ocurre cuando una persona no puede realizar 
+            actividades sin ayuda constante, lo cual puede limitar su 
+            desarrollo si no se trabaja adecuadamente.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta-flip">
+      <div class="tarjeta-inner">
+        <div class="tarjeta-front">
+          <h3>Autonomía</h3>
+          <p>Inclusión real</p>
+        </div>
+        <div class="tarjeta-back">
+          <p>La autonomía es la capacidad de una persona para tomar 
+            decisiones y actuar por sí misma.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="scroll-indicador">↓ Sigue bajando ↓</div>
+
+</section>
+
+<!-- IMPACTO -->
+<section id="impacto" class="impacto oculto">
+  <h2>El impacto es real</h2>
+
+  <p>
+      El impacto social no se mide en grandes acciones. Muchas veces 
+      comienzan con los pequeños cambios en la forma que entendemos y 
+      nos relacionamos con los demás. <br>
+      En el caso de la comunidad sorda, uno de los principales retos 
+      es la accesibilidad comunicativas. La falta de herramientas de 
+      comunicación puede generar barreras que limitan su participación 
+      en distintos espacios sociales. <br>
+      Tomar conciencia de estas barreras es el primer paso para 
+      comprender la importancia de la inclusión y buscar maneras de 
+      generar entornos más accesibles para todos.
+    </p>
+
+  <div class="contenedor-impacto">
+    <div class="impacto-card">
+      <h3>Comunicación</h3>
+      <p>Las barreras de comunicación limitan la participación de 
+        la comunidad sorda en la vida diaria.</p>
+    </div>
+
+    <div class="impacto-card">
+      <h3>Inclusión</h3>
+      <p>La inclusión busca igualdad de oportunidades, adaptando el 
+        entorno para todos.</p>
+    </div>
+
+    <div class="impacto-card">
+      <h3>Conciencia</h3>
+      <p>Reconocer las barreras es el primer paso para generar un 
+        cambio social.</p>
+    </div>
+
+     <div class="impacto-card">
+      <h3>Participación</h3>
+      <p>La participación permite que todas las personas sean 
+        escuchadas e incluidas.</p>
+    </div>
+
+     <div class="impacto-card">
+      <h3>Accesibilidad</h3>
+      <p>La accesibilidad elimina barreras y facilita la participación 
+        de todos.</p>
+    </div>
+
+  </div>
+
+  <div class="scroll-indicador">↓ Sigue bajando ↓</div>
+
+</section>
+
+<!-- ================= APRENDIZAJE ================= -->
+<section id="aprendes" class="aprendes oculto">
+  <h2>¿Qué aprendes tú?</h2>
+
+  <div  class="contenedor-aprendizaje">
+
+    <div class="aprende-card">
+      <h3>Comunicación alternativa</h3>
+      <p>Descubren nuevas formas de comunicación más 
+        allá del lenguaje oral.</p>
+    </div>
+
+    <div class="aprende-card">
+      <h3>Lenguaje inclusivo</h3>
+      <p>Aprenden a comunicarse de manera respetuosa e inclusiva.</p>
+    </div>
+
+    <div class="aprende-card">
+      <h3>Paciencia</h3>
+      <p>Fortalecen la paciencia al interactuar con 
+        distintas formas de comunicación.</p>
+    </div>
+
+    <div class="aprende-card">
+      <h3>Respeto a la Diversidad</h3>
+      <p>Valoran las diferencias como parte de una sociedad diversa.</p>
+    </div>
+
+    <div class="aprende-card">
+      <h3>Adaptación</h3>
+      <p>Se adaptan a nuevas formas de interacción y aprendizaje</p>
+    </div>
+
+     <div class="aprende-card">
+      <h3>Trabajo en equipo</h3>
+      <p>Trabajan juntos para crear entornos más inclusivos.</p>
+    </div>
+    
+     <div class="aprende-card">
+      <h3>Responsabilidad social</h3>
+      <p>Entienden que sus acciones pueden generar cambios 
+        positivos en la sociedad.</p>
+    </div>
+
+    <div class="aprende-card">
+      <h3>Sensibilidad social</h3>
+      <p>Se vuelven más conscientes de las necesidades sociales.</p>
+    </div>
+
+     <div class="aprende-card">
+      <h3>Resolución de problemas</h3>
+      <p>Encuentran formas creativas de resolver dificultades.</p>
+    </div>
+
+     <div class="aprende-card">
+      <h3>Inclusión activa</h3>
+      <p>No solo entienden la inclusión, sino que aprenden a aplicarla en la vida diaria.</p>
+    </div>
+    
+  </div>
+
+    <div class="scroll-indicador">↓ Sigue bajando ↓</div>
+  
+</section>
+
+<!--Slider con puntos y flechas-->
+
+<section id="casos">
+  <h2>Casos reales</h2>
+  <div id="conteItemsCarrusel">
+    <div class="itemCarrusel" id="itemCarrusel-1">
+      <div class="tarjetaCarrusel" id="tarjetaCarrusel-1">
+        <video id="video1" width="1850" height="680" controls>
+          <source src="VIDEOS/La comunidad sorda en México y sus desafíos de comunicación y sociales.mp4" type="video/mp4">
+        </video>
+      <div class="flechasCarrusel">
+        <a href="#itemCarrusel-5">
+          <i class="fa-solid fa-angle-left"></i>
+        </a>
+        <a href="#itemCarrusel-2">
+          <i class="fa-solid fa-angle-right"></i>
+        </a>    
+      </div>
+    </div>
+    <div class="itemCarrusel" id="itemCarrusel-2">
+      <div class="tarjetaCarrusel" id="tarjetaCarrusel-2">
+        <video id="video2" width="1850" height="680" controls>
+          <source src="VIDEOS\La lengua de señas es universal.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="flechasCarrusel">
+        <a href="#itemCarrusel-1">
+          <i class="fa-solid fa-angle-left"></i>
+        </a>
+        <a href="#itemCarrusel-3">
+          <i class="fa-solid fa-angle-right"></i>
+        </a>    
+      </div>
+    </div>
+    <div class="itemCarrusel" id="itemCarrusel-3">
+      <div class="tarjetaCarrusel" id="tarjetaCarrusel-3">
+        <video id="video3" width="1850" height="680" controls>
+          <source src="VIDEOS\Maternar en silencio madres sordas en México - Noticias.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="flechasCarrusel">
+        <a href="#itemCarrusel-2">
+          <i class="fa-solid fa-angle-left"></i>
+        </a>
+        <a href="#itemCarrusel-4">
+          <i class="fa-solid fa-angle-right"></i>
+        </a>     
+      </div>
+    </div>
+    <div class="itemCarrusel" id="itemCarrusel-4">
+      <div class="tarjetaCarrusel" id="tarjetaCarrusel-4">
+        <video id="video4" width="1850" height="680" controls>
+          <source src="VIDEOS\Tlaxcala incorpora videollamadas para que oficinas públicas atiendan a personas con discapacidades auditivas a través del lenguaje de señas mexicano.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="flechasCarrusel">
+        <a href="#itemCarrusel-3">
+          <i class="fa-solid fa-angle-left"></i>
+        </a>
+        <a href="#itemCarrusel-5">
+          <i class="fa-solid fa-angle-right"></i>
+        </a>     
+      </div>
+    </div>
+    <div class="itemCarrusel" id="itemCarrusel-5">
+      <div class="tarjetaCarrusel" id="tarjetaCarrusel-5">
+        <video id="video5" width="1850" height="680" controls>
+          <source src="VIDEOS\Una vida dedicada a la Lengua de Señas y la inclusión I Informe Capital.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="flechasCarrusel">
+        <a href="#itemCarrusel-4">
+          <i class="fa-solid fa-angle-left"></i>
+        </a>
+        <a href="#itemCarrusel-1">
+          <i class="fa-solid fa-angle-right"></i>
+        </a>     
+      </div>
+    </div>
+  </div>
+
+</section>  
+
+<!-- ================= MATERIAL ================= -->
+<section id="material" class="material oculto">
+  <h2>Material de aprendizaje</h2>
+  <p class="subtitulo">Explora recursos para aprender más</p>
+
+  <div class="contenedor-material">
+
+    <div class="tarjeta-material">
+      <img src="PNG\curso.png">
+      <h3>Lenguaje de Señas Curso</h3>
+      <a href="https://capacitateparaelempleo.org/cursos/view/312" target="_blank" class="recurso">Lengua de señas (Curso 1)</a> <br><br>
+      <a href="https://lsm.indiscapacidad.cdmx.gob.mx/" target="_blank" class="recurso">Lengua de señas (Curso 2)</a>
+    </div>
+
+    <div class="tarjeta-material">
+      <img src="PNG\Guía.png">
+      <h3>Guía sobre el Lenguaje de Señas Mexicano</h3>
+      <a href="https://educacionespecial.sep.gob.mx/storage/recursos/2023/05/xzrfl019nV-4Diccionario_lengua_%20Senas.pdf" target="_blank" class="recurso">Guía de inclusión</a>
+    </div>
+
+    <div class="tarjeta-material">
+      <img src="PNG\video.png">
+      <h3>Videos educativos</h3>
+      <a href="https://www.youtube.com/watch?v=BXD1wu6yEOQ&list=PL3gMJ8By9CncGcYBt2YlL9m887i75hzSI&pp=0gcJCbwEOCosWNin" target="_blank" class="recurso">Videos educativos</a>
+    </div>
+
+  </div>
+
+  <div class="scroll-indicador">↓ Sigue bajando ↓</div>
+
+</section>
+
+
+<!-- ================= REFLEXIÓN ================= -->
+<section id="reflexion" class="reflexion oculto">
+  <h2>Reflexiona</h2>
+
+  <div class="contenedor-reflexion">
+
+    <div class="reflexion-card" onclick="abrirModal('ref1')">
+      <h3>“Más allá del silencio”</h3>
+      <p>Haz clic para pensar más</p>
+    </div>
+
+    <div class="reflexion-card" onclick="abrirModal('ref2')">
+      <h3>“Pequeños cambios, grandes impactos”</h3>
+      <p>Haz clic para pensar más</p>
+    </div>
+
+    <div class="reflexion-card" onclick="abrirModal('ref3')">
+      <h3>“Ahora que lo sabes…”</h3>
+      <p>Haz clic para pensar más</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODAL REFLEXIÓN -->
+<div id="ref1" class="modal">
+  <div class="contenido-modal1">
+    <span class="cerrar" onclick="cerrarModal('ref1')">&times;</span>
+    <h2>Reflexión</h2>
+    <p>
+      Muchas veces pensamos que la comunicación solo ocurre a través de las palabras, 
+      pero al convivir con personas sordas, descubrimos que el silencio también puede 
+      estar lleno de significado. Las miradas, los gestos y las manos se convierten en 
+      puentes que conectan realidades distintas.</p>
+      
+      <p>Esta experiencia nos invita a cuestionar nuestras propias formas de comunicación 
+      y a reconocer que no todos percibimos el mundo de la misma manera. Comprender 
+      esto nos permite ser más abiertos, más pacientes y más conscientes de las 
+      barreras que, sin darnos cuenta, existen en nuestra vida cotidiana.
+    </p>
+
+    <img src="GIF\pensando.gif" class="imagen1-reflexion">
+
+  </div>
+</div>
+
+<div id="ref2" class="modal">
+    <div class="contenido-modal1">
+    <span class="cerrar" onclick="cerrarModal('ref2')">&times;</span>
+    <h2>Reflexión</h2>
+    <p>El impacto social no siempre se construye con grandes acciones. A veces, 
+      comienza con algo tan simple como intentar comunicarse de una manera diferente 
+      o hacer sentir a alguien parte de un grupo. En el servicio social, cada pequeño 
+      esfuerzo suma y puede transformar la experiencia de otra persona.</p>
+
+    <p>Al trabajar con la comunidad sorda, entendemos que la inclusión no es un acto 
+      único, sino una práctica constante. Son los pequeños cambios en nuestra actitud,
+      en nuestras palabras y en nuestras acciones los que realmente generan un entorno 
+      más justo y accesible para todos.</p>
+
+    <img src="GIF\Confused Thinking Sticker.gif" class="imagen2-reflexion">
+
+  </div>
+</div>
+
+<div id="ref3" class="modal">
+  <div class="contenido-modal1">
+    <span class="cerrar" onclick="cerrarModal('ref3')">&times;</span>
+    <h2>Reflexión</h2>
+    <p>El impacto social no siempre se construye con grandes acciones. A veces, 
+      comienza con algo tan simple como intentar comunicarse de una manera diferente 
+      o hacer sentir a alguien parte de un grupo. En el servicio social, cada pequeño 
+      esfuerzo suma y puede transformar la experiencia de otra persona.</p>
+
+    <p>Al trabajar con la comunidad sorda, entendemos que la inclusión no es un acto 
+      único, sino una práctica constante. Son los pequeños cambios en nuestra actitud,
+      en nuestras palabras y en nuestras acciones los que realmente generan un entorno 
+      más justo y accesible para todos.</p>
+
+    <img src="GIF\Think GIF by Cabrona Inc..gif" class="imagen3-reflexion">
+
+  </div>
+</div>
+
+<!-- ================= FUENTES ================= -->
+<section id="fuentes" class="fuentes oculto">
+  <h2>Fuentes</h2>
+  <p>
+    OMS   |   UNESCO  |   CONADIS   |   GOBMX   |   SEP
+  </p>
+</section>
+
+<!-- JS -->
+<script>
+
+function irASeccion(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+const elementos = document.querySelectorAll(".oculto");
+
+function mostrarElementos() {
+  const alturaPantalla = window.innerHeight;
+
+  elementos.forEach(el => {
+    const distancia = el.getBoundingClientRect().top;
+
+    if (distancia < alturaPantalla - 50) {
+      el.classList.add("mostrar");
+    }
+  });
+}
+
+window.addEventListener("scroll", mostrarElementos);
+
+function abrirModal(id) {
+  document.getElementById(id).style.display = "block";
+}
+
+function cerrarModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+/* CAMBIO DE MENÚ AL HACER SCROLL */
+const menu = document.querySelector(".menu");
+
+window.addEventListener("scroll", () => {
+  if(window.scrollY > 50){
+    menu.classList.add("activo");
+  } else {
+    menu.classList.remove("activo");
+  }
+});
+
+function toggleMenu(){
+  const menuLinks = document.querySelector(".links");
+  menuLinks.classList.toggle("activo");
+}
+
+</script>
+
+
+
+</body>
+</html>

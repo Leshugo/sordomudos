@@ -1,0 +1,959 @@
+@font-face {
+    font-family: Montserrat_ExtraBold; /*Nombre de la fuente*/
+    src: url(FONTS\Black_Ops_One,Montserrat\Montserrat\static\Montserrat-ExtraBold.ttf) format('truetype'); /*Ruta de la fuente*/
+  
+    font-weight: normal;
+    font-style: normal;
+  }
+  
+  @font-face {
+    font-family: Montserrat_Bold; /*Nombre de la fuente*/
+    src: url(FONTS\Black_Ops_One,Montserrat\Montserrat\static\Montserrat-Bold.ttf) format('truetype'); /*Ruta de la fuente*/
+
+    font-weight: normal;
+    font-style: normal;
+  }
+  
+  @font-face {
+    font-family: Poppins_SemiBold; /*Nombre de la fuente*/
+    src: url(FONTS\Poppins\Poppins-SemiBold.ttf) format('truetype'); /*Ruta de la fuente*/
+  
+    font-weight: normal;
+    font-style: normal;
+  }
+  
+  @font-face {
+    font-family: Poppins_Medium; /*Nombre de la fuente*/
+    src: url(FONTS\Poppins\Poppins-Medium.ttf) format('truetype'); /*Ruta de la fuente*/
+  
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: Lato_Regular; /*Nombre de la fuente*/
+    src: url(FONTS\Lato\Lato-Regular.ttf) format('truetype'); /*Ruta de la fuente*/
+  
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: Lato_Black; /*Nombre de la fuente*/
+    src: url(FONTS\Lato\Lato-Black.ttf) format('truetype'); /*Ruta de la fuente*/
+  
+    font-weight: normal;
+    font-style: normal;
+  }
+
+/* RESET */
+body {
+  margin: 0;
+  scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ================= MENÚ TRANSPARENTE PRO ================= */
+
+.menu{
+  position:fixed;
+  top:10;
+  width:100%;
+  height:55px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:80px;
+
+  /* estado inicial (más transparente) */
+  background:rgba(46, 45, 45, 0.15);
+  backdrop-filter:blur(12px);
+
+  transition:all 0.3s ease;
+  z-index:1000;
+}
+
+/* estado al hacer scroll */
+.menu.activo{
+  /* sigue transparente pero más visible */
+  background:rgba(97, 87, 87, 0.459);
+  backdrop-filter:blur(20px);
+
+  box-shadow:0 4px 20px rgba(46, 45, 45, 0.3);
+}
+
+/* LINKS */
+.menu a{
+  color:white;
+  text-decoration:none;
+  font-size:30px;
+  font-family: 'Lato_Black', sans-serif;
+  position:relative;
+  transition:0.3s;
+}
+
+/* línea animada */
+.menu a::after{
+  content:"";
+  position:absolute;
+  width:0;
+  height:2px;
+  left:0;
+  bottom:-5px;
+  background:#2ddcf4;
+  transition:0.3s;
+}
+
+/* hover */
+.menu a:hover{
+  color: #2ddcf4;
+  cursor: pointer;
+}
+
+.menu a:hover::after{
+  width:100%;
+}
+
+.hamburguesa{
+  display: none;
+}
+
+.links{
+  display: flex;
+  gap: 80px;
+}
+
+/* ================= BIENVENIDA ================= */
+
+.bienvenida {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff7400, #063e5d);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.contenido-bienvenida h1 {
+  font-size: 5rem;
+  font-family: 'Montserrat_ExtraBold', sans-serif;
+}
+
+.contenido-bienvenida p {
+  font-size: 2.5rem;
+  margin: 20px 0;
+  margin-bottom: 75px;
+  font-family: 'Lato_Black', sans-serif;
+}
+
+/*.contenido-bienvenida button {
+  padding: 25px 50px;
+  border-radius: 25px;
+  border: none;
+  background: #f8b528;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  font-size: 20px;
+}
+
+.contenido-bienvenida button:hover {
+  background: #ff7400;
+}*/
+
+.scroll-indicador{
+  margin-top: 40px;
+  font-size: 2rem;
+  text-align: center;
+  color: #fff;
+  font-family: 'Lato_Regular', sans-serif;
+}
+
+/* ================= SERVICIO ================= */
+
+.servicio {
+  min-height: 100vh;
+  padding: 80px 20px;
+  background: linear-gradient(-135deg, #063e5d, #bf4baf) ;
+  text-align: center;
+}
+
+.servicio h2 {
+  font-size: 3.5rem;
+  color: #ffffff;
+  margin-bottom: 40px;
+  font-family: 'Poppins_SemiBold', sans-serif;
+}
+
+.indicacion{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 2rem;
+  color: #ffffff;
+  margin-bottom: 60px;
+  font-family: 'Lato_Regular', sans-serif;
+}
+
+/* CONTENEDOR */
+.contenedor-tarjetas {
+  display: flex;
+  justify-content: center;
+  gap: 150px;
+  flex-wrap: wrap;
+}
+
+/* TARJETAS */
+.tarjeta {
+  width: 400px;
+  padding: 20px;
+  border-radius: 25px;
+  color: white;
+  transition: 0.5s;
+  cursor: pointer;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+
+.tarjeta h3{
+  font-size: 2rem;
+  font-family: 'Poppins_Medium', sans-serif;
+}
+
+.tarjeta p{
+
+  font-size: 1.4rem;
+  font-family: 'Lato_Regular', sans-serif;
+}
+
+/* COLORES DIFERENTES */
+.tarjeta:nth-child(1) {
+  background: linear-gradient(135deg, #860b77, #f8b528);
+}
+
+.tarjeta:nth-child(2) {
+  background: linear-gradient(135deg, #00ffb3, #860b77);
+}
+
+.tarjeta:nth-child(3) {
+  background: linear-gradient(135deg, #f3690d, #764ba2);
+}
+
+.tarjeta:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+.tarjeta img {
+  width: 170px;
+  margin-bottom: 15px;
+}
+
+/* ================= ANIMACIÓN SCROLL ================= */
+
+.oculto {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 0.8s;
+}
+
+.mostrar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= MODAL ================= */
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000b3;  
+}
+
+.contenido-modal {
+  background: #81d1ff;
+  width: 750px;
+  margin: 3% auto;
+  padding: 8px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 18px;
+  animation: zoom 0.4s ease;
+}
+
+.contenido-modal h2{
+  text-align: center;
+  font-size: 3.5rem;
+  font-family: 'Poppins_SemiBold', sans-serif;
+}
+
+.contenido-modal p{
+
+  text-align: left;
+  font-size: 1.3rem;
+  font-family: 'Lato_Regular', sans-serif;
+}
+
+.contenido-modal ul {
+  margin-top: 3px;
+  font-family: 'Lato_Regular', sans-serif;
+  text-align: left;
+}
+
+.contenido-modal ol {
+  margin-bottom: 3px;
+  font-family: 'Lato_Regular', sans-serif;
+  text-align: left;
+}
+
+.contenido-modal li{
+  margin-top: 2px;
+  font-family: 'Lato_Regular', sans-serif;
+  text-align: left;
+}
+
+.imagen1{
+  display: block;
+  width: 450px;
+  height: 250px;
+  margin: auto;
+  justify-content: center;
+}
+
+.imagen2{
+  display: block;
+  width: 300px;
+  height: 270px;
+  margin: auto;
+  justify-content: center;
+}
+
+.imagen3{
+  display: block;
+  width: 300px;
+  height: 270;
+  margin: auto;
+  justify-content: center;
+}
+
+@keyframes zoom {
+  from {transform: scale(0.8); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+
+.cerrar {
+  float: right;
+  font-size: 50px;
+  cursor: pointer;
+  color: #000;
+}
+
+/* ================= AYUDA / INCLUSIÓN ================= */
+.ayuda {
+  min-height: 100vh;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #063e5d, #3b879f, #2ddcf4);
+  text-align: center;
+  color: white;
+  font-size: 1.2rem;
+}
+
+.ayuda h2{
+  color: #ffffff;
+  text-align: center;
+  font-size: 3.5rem;
+  font-family: 'Poppins_SemiBold', sans-serif;
+}
+
+.ayuda h3{
+  color: #ffffff;
+  text-align: center;
+  font-size: 2rem;
+  font-family: 'Poppins_Medium', sans-serif;
+}
+
+.ayuda p{
+  font-size: 1.55rem;
+  font-family: 'Lato_regular', sans-serif;
+}
+
+.subtitulo {
+  margin: 0 auto 60px auto;
+  max-width: 1500px;
+  font-size: 1.7rem;
+  text-align: center;
+}
+
+/* CONTENEDOR */
+.contenedor-flip {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* TARJETA FLIP */
+.tarjeta-flip {
+  width: 300px;
+  height: 300px;
+  perspective: 1200px;
+  margin-bottom: 20px;
+}
+
+.tarjeta-inner {
+  width: 300px;
+  height: 300px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.tarjeta-flip:hover .tarjeta-inner {
+  transform: rotateY(180deg);
+}
+
+/* CARAS */
+.tarjeta-front, .tarjeta-back {
+  position: absolute;
+  width: 250px;
+  height: 280px;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+/* FRENTE */
+.tarjeta-front {
+  background: linear-gradient(135deg, #860b77, #bf4baf);
+}
+
+/* ATRÁS */
+.tarjeta-back {
+  background: linear-gradient(135deg, #237b53, #00ffb3);
+  transform: rotateY(180deg);
+}
+
+
+/* ================= IMPACTO ================= */
+.impacto {
+  height: 800px;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #063e5d,#237b53);
+  text-align: center;
+  color: #ffffff;
+}
+
+.impacto h2{
+  text-align: center;
+  font-size: 3.5rem;
+  margin-bottom: 30px ;
+  font-family: 'Poppins_SemiBold', sans-serif;
+}
+
+.impacto h3{
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  font-family: 'Poppins_Medium', sans-serif;
+}
+
+.impacto p{
+  margin: 0 auto 60px auto;
+  max-width: 1700px;
+  font-size: 1.45rem;
+  margin-bottom: 30px;
+  font-family: 'Lato_Regular', sans-serif;
+}
+
+.contenedor-impacto {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.contenedor-impacto p{
+  font-size: 1.3rem;
+}
+
+.impacto-card {
+  width: 250px;
+  height: 250px;
+  padding: 30px;
+  border-radius: 20px;
+  background: #860b77;
+  transition: 0.3s;
+}
+
+.impacto-card:hover {
+  transform: scale(1.1);
+  background: #bf4baf;
+}
+
+/* ================= APRENDIZAJE ================= */
+.aprendes {
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #43cea2, #bf4baf);
+}
+
+.aprendes h2{
+  text-align: center;
+  color: rgb(255, 255, 255);
+  font-size: 3.5rem;
+  font-family: 'Poppins_SemiBold', sans-serif;
+}
+
+.contenedor-aprendizaje {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  flex-wrap: wrap;
+}
+
+.aprende-card {
+  width: 250px;
+  height: 250px;
+  background: #ff7400;
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 10px;
+  margin-bottom: 0;
+  transition: 0.3s;
+}
+
+.aprende-card:hover {
+  transform: translateY(-10px);
+  transform: scale(1.1);
+}
+
+.aprende-card h3{
+
+  text-align: center;
+  color: rgb(255, 255, 255);
+  font-size: 2rem;
+  font-family: 'Poppins_Medium', sans-serif;
+}
+
+.aprende-card p{
+
+  text-align: center;
+  color: rgb(255, 255, 255);
+  font-size: 1.3rem;
+  font-family: 'Lato_Regular', sans-serif;
+}
+
+
+/*SLIDER CON 2 BTOTONES Y FLECHAS*/
+
+#casos{
+  height: 100vh;
+  padding: 10px;
+  background: linear-gradient(135deg, #43cea2, #ff7400);
+}
+
+#casos h2{
+  font-size: 3rem;
+  font-family: 'Poppins_SemiBold', sans-serif;
+  color: #fff;
+  text-align: center;
+}
+
+#conteItemsCarrusel{
+  height: 100%;
+  overflow: hidden;
+}
+
+.itemCarrusel{
+  height: 100%;
+  position: relative;
+}
+
+.tarjetaCarrusel{
+  height: 100%;
+}
+
+.flechasCarrusel{
+  height: 70%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content:space-between;
+  padding: 0;
+  pointer-events: none;
+}
+
+.flechasCarrusel a{
+  pointer-events: all;
+}
+
+a{
+  text-decoration: none;
+}
+
+i{
+
+  color: #fff;
+  font-size: 3rem;
+}
+
+
+/* ================= MATERIAL ================= */
+.material {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #4337ef, #ffd200);
+  text-align: center;
+}
+
+.material h2{
+  font-size: 3.5rem;
+  color: #ffffff;
+  margin-bottom: 40px;
+  font-family: 'Poppins_SemiBold', sans-serif;
+}
+
+.material p{
+  font-size: 2rem;
+  color: #ffffff;
+  margin-bottom: 40px;
+  font-family: 'Lato_Regular', sans-serif;
+}
+
+.contenedor-material {
+  display: flex;
+  justify-content: center;
+  gap: 150px;
+  flex-wrap: wrap;
+}
+
+.tarjeta-material{
+  width: 400px;
+  height: 400px;
+  padding: 20px;
+  border-radius: 25px;
+  color: white;
+  transition: 0.5s;
+  cursor: pointer;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.tarjeta-material h3{
+  color: white;
+  transition: 0.5s;
+  cursor: pointer;
+  font-size: 1.3rem;
+  margin-bottom: 40px;
+  text-decoration: none;
+  transition: 0.3s;
+  text-align: center;
+  font-family: 'Poppins_Medium', sans-serif;
+}
+
+.recurso {
+  padding: 10px 20px;
+  background: #ff7400;
+  color: rgb(255, 255, 255);
+  border-radius: 15px;
+  transition: 0.3s;
+  font-family: 'Lato_Black', sans-serif;
+}
+
+.recurso:hover {
+  transform: scale(1.1);
+  color: #2ddcf4;
+  background: #bf4baf;
+}
+
+.tarjeta-material:nth-child(1) {
+  background: linear-gradient(135deg, #860b77, #f8b528);
+}
+
+.tarjeta-material:nth-child(2) {
+  background: linear-gradient(135deg, #00ffb3, #860b77);
+}
+
+.tarjeta-material:nth-child(3) {
+  background: linear-gradient(135deg, #f3690d, #764ba2);
+}
+
+.tarjeta-material:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+.tarjeta-material img {
+  width: 190px;
+  margin-bottom: 15px;
+}
+
+/* ================= REFLEXIÓN ================= */
+.reflexion {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #bf4baf, #00ffb3);
+}
+
+.reflexion h2{
+
+  text-align: center;
+  font-size: 3.5rem;
+  color: #fff;
+  margin: 3%;
+  font-family: 'Poppins_SemiBold', sans-serif;
+}
+
+.contenedor-reflexion {
+  display: flex;
+  justify-content: center;
+  margin: 5%;
+  gap: 90px;
+  flex-wrap: wrap;
+}
+
+.reflexion-card {
+  width: 500px;
+  height: 200px;
+  background: #063e5d;
+  color: #ffffff;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: center;
+}
+
+.reflexion-card h3{
+
+ text-align: center;
+  font-size: 2.5rem;
+  color: #fff;
+  margin: 3%;
+  font-family: 'Poppins_Medium', sans-serif;
+}
+
+.reflexion-card p{
+
+ text-align: center;
+  font-size: 1.7rem;
+  color: #fff;
+  margin: 3%;
+  font-family: 'Lato_Black', sans-serif;
+}
+
+.reflexion-card:hover {
+  transform: scale(1.05);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000b3;  
+}
+
+.contenido-modal1 {
+  background: #81d1ff;
+  width: 750px;
+  margin: 5% auto;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 18px;
+  animation: zoom 0.4s ease;
+}
+
+.contenido-modal1 h2{
+  text-align: center;
+  font-size: 3.5rem;
+  font-family: 'Poppins_SemiBold', sans-serif;
+}
+
+.contenido-modal1 p{
+  text-align: left;
+  font-size: 1.3rem;
+  font-family: 'Lato_Regular',sans-serif;
+}
+
+.imagen1-reflexion{
+  display: block;
+  width: 350px;
+  height: 350px;
+  margin: auto;
+  justify-content: center;
+}
+
+.imagen2-reflexion{
+  display: block;
+  width: 350px;
+  height: 350px;
+  margin: auto;
+  justify-content: center;
+}
+
+.imagen3-reflexion{
+  display: block;
+  width: 350px;
+  height: 350px;
+  margin: auto;
+  justify-content: center;
+}
+
+/* ================= FUENTES ================= */
+.fuentes {
+  background: #063e5d;
+  color: #fff;
+  padding: 10px;
+}
+
+.fuentes h2{
+
+  text-align: center;
+  font-size: 2.2rem;
+  font-family: 'Poppins_SemiBold', sans-serif;
+}
+
+.fuentes p{
+  text-align: center;
+  font-size: 1.3rem;
+  font-family: 'Lato_Black', sans-serif;
+}
+
+/* ================= RESPONSIVE CELULAR ================= */
+ @media (max-width: 768px){
+
+  /* ===== MENÚ ===== */
+  .menu{
+    justify-content: space-between;
+    padding: 0 20px;
+  }
+
+  .hamburguesa{
+    display: block;
+  }
+
+  .links{
+    display: flex;
+    position: absolute;
+    top: 55px;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.95);
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: 0.4s;
+  }
+
+  .links.activo{
+    max-height: 500px;
+    padding: 20px 0;
+  }
+
+
+  .menu a{
+    font-size: 18px;
+  }
+
+  /* ===== BIENVENIDA ===== */
+  .contenido-bienvenida h1{
+    font-size: 2.2rem;
+  }
+
+  .contenido-bienvenida p{
+    font-size: 1.2rem;
+  }
+
+  /* ===== TARJETAS ===== */
+  .tarjeta{
+    width: 90%;
+  }
+
+  .contenedor-tarjetas{
+    gap: 30px;
+  }
+
+  /* ===== AYUDA ===== */
+  .tarjeta-flip{
+    width: 220px;
+    height: 220px;
+  }
+
+  .tarjeta-inner{
+    width: 220px;
+    height: 220px;
+  }
+
+  .tarjeta-front, .tarjeta-back{
+    width: 200px;
+    height: 200px;
+  }
+
+  /* ===== IMPACTO ===== */
+  .contenedor-impacto{
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .impacto{
+    height: auto;
+  }
+
+  /* ===== APRENDIZAJE ===== */
+  .aprende-card{
+    width: 90%;
+  }
+
+    /* ================= 🔥 CARRUSEL SOLO CELULAR 🔥 ================= */
+
+  #casos{
+    display: none;
+  }
+
+  #casos::after{
+    content: "Ver casos en computadora 💻";
+    display: block;
+    color: white;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.2rem;
+  }
+
+  /* ===== MATERIAL ===== */
+  .tarjeta-material{
+    width: 90%;
+    height: auto;
+  }
+
+  /* ===== REFLEXIÓN ===== */
+  .reflexion-card{
+    width: 90%;
+    height: auto;
+  }
+
+  /* ===== MODALES ===== */
+  .contenido-modal,
+  .contenido-modal1{
+    width: 90%;
+    margin: 20% auto;
+  }
+
+}
